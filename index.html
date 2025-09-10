@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoPremium - Concessionária de Carros</title>
+  <link rel="website icon" type="png" href="imagem/baixados (1).webp">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ---------- RESET ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --secondary: #64748b;
+      --light: #f8fafc;
+      --dark: #1e293b;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --border: #e2e8f0;
+      --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      transition: var(--transition);
+    }
+
+    body.dark {
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      transition: var(--transition);
+    }
+
+    body.dark header {
+      background: #1e293b;
+      border-color: #334155;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mark {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    .mobile-menu-btn {
+      display: block;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .header-actions button {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      background: linear-gradient(to right, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 2rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero .container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .hero-content {
+      text-align: center;
+    }
+
+    .hero-content h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.8rem;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ---------- FILTROS ---------- */
+    .filters {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin: -2rem 1rem 2rem;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+    }
+
+    body.dark .filters {
+      background: #1e293b;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .filter-group label {
+      font-size: 0.9rem;
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .filter-group input,
+    .filter-group select {
+      padding: 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: var(--transition);
+      background: #fff;
+      color: var(--dark);
+    }
+
+    body.dark .filter-group input,
+    body.dark .filter-group select {
+      background: #334155;
+      border-color: #475569;
+      color: #f1f5f9;
+    }
+
+    .filter-group input:focus,
+    .filter-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    #filtrarBtn {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    /* ---------- CATÁLOGO ---------- */
+    .catalog {
+      padding: 2rem 1rem;
+    }
+
+    .catalog h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 1.8rem;
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    .catalog h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .car-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+    }
+
+    body.dark .car-card {
+      background: #1e293b;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .car-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .car-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .car-info {
+      padding: 1.5rem;
+    }
+
+    .car-title {
+      font-weight: bold;
+      margin-bottom: 0.8rem;
+      font-size: 1.2rem;
+    }
+
+    .car-price {
+      font-size: 1.4rem;
+      color: var(--primary);
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .car-details {
+      color: var(--secondary);
+      margin-bottom: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .btn-outline {
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      text-align: center;
+      flex: 1;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-whatsapp {
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      background: #25D366;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      text-align: center;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn-whatsapp:hover {
+      background: #128C7E;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      z-index: 2000;
+    }
+
+    .modal.open {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: #fff;
+      border-radius: 12px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    body.dark .modal-content {
+      background: #1e293b;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      border: none;
+      background: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--secondary);
+      transition: var(--transition);
+    }
+
+    .close-modal:hover {
+      color: var(--danger);
+    }
+
+    .modal-left img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .modal-right h3 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .modal-right p {
+      font-size: 1.3rem;
+      color: var(--primary);
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+    }
+
+    .specs {
+      margin-bottom: 1.5rem;
+    }
+
+    .spec {
+      margin-bottom: 0.5rem;
+      display: flex;
+    }
+
+    .spec strong {
+      margin-left: 0.5rem;
+      color: var(--primary);
+    }
+
+    /* ---------- CONTATO ---------- */
+    .social-integration {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: #f8fafc;
+      transition: var(--transition);
+    }
+
+    body.dark .social-integration {
+      background: #0f172a;
+    }
+
+    .social-integration h2 {
+      margin-bottom: 2rem;
+      font-size: 1.8rem;
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    .social-integration h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #25D366, #E1306C, #0077B5);
+      border-radius: 2px;
+    }
+
+    .social-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .social-btn {
+      padding: 1rem;
+      border-radius: 50px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .whatsapp {
+      background: #25D366;
+    }
+
+    .whatsapp:hover {
+      background: #128C7E;
+    }
+
+    .instagram {
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    }
+
+    .instagram:hover {
+      background: linear-gradient(45deg, #bc1888, #cc2366, #dc2743, #e6683c, #f09433);
+    }
+
+    .linkedin {
+      background: #0077B5;
+    }
+
+    .linkedin:hover {
+      background: #005582;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: var(--dark);
+      color: #fff;
+      transition: var(--transition);
+    }
+
+    body.dark footer {
+      background: #020617;
+    }
+
+    /* ---------- MEDIA QUERIES ---------- */
+    @media (min-width: 640px) {
+      .filter-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .cars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .social-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      
+      .social-btn {
+        min-width: 200px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 1.5rem;
+      }
+      
+      .mobile-menu-btn {
+        display: none;
+      }
+      
+      .nav-links a {
+        text-decoration: none;
+        color: inherit;
+        font-weight: 500;
+        transition: var(--transition);
+        padding: 0.5rem 0;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+
+      .nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+      
+      .hero .container {
+        flex-direction: row;
+        align-items: center;
+      }
+      
+      .hero-content {
+        text-align: left;
+        flex: 1;
+      }
+      
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-visual {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+      }
+      
+      .modal-content {
+        flex-direction: row;
+        max-width: 800px;
+      }
+      
+      .modal-left {
+        flex: 1;
+      }
+      
+      .modal-right {
+        flex: 1;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .filter-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      
+      .cars-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Utilitários para tema escuro */
+    body.dark {
+      --light: #0f172a;
+      --dark: #f1f5f9;
+      --secondary: #94a3b8;
+      --border: #334155;
+    }
+
+    /* Menu mobile */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      height: 100vh;
+      background: #fff;
+      z-index: 1001;
+      padding: 2rem;
+      transition: right 0.3s ease;
+      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark .mobile-menu {
+      background: #1e293b;
+    }
+
+    .mobile-menu.open {
+      right: 0;
+    }
+
+    .mobile-menu .close-menu {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .mobile-nav-links {
+      list-style: none;
+      margin-top: 2rem;
+    }
+
+    .mobile-nav-links li {
+      margin-bottom: 1.5rem;
+    }
+
+    .mobile-nav-links a {
+      text-decoration: none;
+      color: inherit;
+      font-size: 1.2rem;
+      font-weight: 500;
+      display: block;
+      padding: 0.5rem 0;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      display: none;
+    }
+
+    .overlay.open {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <a href="#" class="logo">
+        <span class="mark"></span>
+        AutoPremium
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      
+      <button class="mobile-menu-btn">☰</button>
+      
+      <div class="header-actions">
+        <button id="toggleDark" title="Alternar tema">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile -->
+  <div class="overlay" id="overlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-menu" id="closeMenu">✕</button>
+    <ul class="mobile-nav-links">
+      <li><a href="#" onclick="closeMobileMenu()">Home</a></li>
+      <li><a href="#catalogo" onclick="closeMobileMenu()">Catálogo</a></li>
+      <li><a href="#contato" onclick="closeMobileMenu()">Contato</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Encontre o carro dos seus sonhos</h1>
+        <p>Qualidade, confiança e preço justo em um só lugar.</p>
+        <a href="#catalogo" class="btn">Ver Catálogo 🚗</a>
+      </div>
+      <div class="hero-visual">
+        <img src="https://th.bing.com/th/id/OIP.oQB4RF6P9QMVole6a5wHSQHaEK?w=333&h=187&c=7&r=0&o=7&pid=1.7&rm=3" alt="Carro destaque" class="hero-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTROS -->
+  <section class="filters container">
+    <div class="filter-grid">
+      <div class="filter-group">
+        <label for="marca">Marca</label>
+        <select id="marca">
+          <option value="">Todas</option>
+          <option>Fiat</option>
+          <option>Chevrolet</option>
+          <option>Honda</option>
+          <option>BMW</option>
+          <option>Audi</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="modelo">Modelo</label>
+        <input type="text" id="modelo" placeholder="Digite o modelo">
+      </div>
+      <div class="filter-group">
+        <label for="ano">Ano</label>
+        <select id="ano">
+          <option value="">Todos</option>
+          <option>2025</option>
+          <option>2024</option>
+          <option>2023</option>
+          <option>2022</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="preco">Preço máximo</label>
+        <input type="number" id="preco" placeholder="R$">
+      </div>
+    </div>
+    <button id="filtrarBtn" class="btn">Filtrar</button>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section id="catalogo" class="catalog container">
+    <h2>Catálogo de Carros</h2>
+    <div id="carsGrid" class="cars-grid">
+      <!-- Carros serão carregados via JS -->
+    </div>
+  </section>
+
+  <!-- MODAL DETALHES -->
+  <div id="carModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div class="modal-left">
+        <img id="modalImage" src="" alt="Carro selecionado">
+      </div>
+      <div class="modal-right">
+        <h3 id="modalTitle">Nome do Carro</h3>
+        <p id="modalPrice">R$ 0,00</p>
+        <div class="specs" id="modalSpecs"></div>
+        <a id="modalWhatsApp" href="#" target="_blank" class="btn-whatsapp">
+          <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTATO -->
+  <section id="contato" class="social-integration">
+    <h2>Fale Conosco</h2>
+    <div class="social-buttons">
+      <a href="https://wa.me/5567996866306" target="_blank" class="social-btn whatsapp">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+      <a href="https://instagram.com/erick_eabl?igsh=OGR3bzdiMGd0eXJ0" target="_blank" class="social-btn instagram">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+      <a href="https://www.linkedin.com/in/erick-aparecido-664195382?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-btn linkedin">
+        <i class="fab fa-linkedin"></i> LinkedIn
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 AutoPremium - Todos os direitos reservados</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    // Dados dos carros (exemplo)
+    const cars = [
+      {
+        id: 1,
+        brand: "Honda",
+        model: "Civic Touring",
+        year: 2024,
+        price: 259900,
+        fuel: "Gasolina",
+        km: 0,
+        color: "Azul Estelar",
+        doors: 4,
+        transmission: "Automático CVT",
+        image: "data:image/webp;base64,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",
+        description: "Honda Civic Touring 2024 — desempenho, conforto e tecnologia. Motor turbo e pacote completo de segurança."
+      },
+      {
+        id: 2,
+        brand: "Toyota",
+        model: "Corolla Cross Hybrid",
+        year: 2025,
+        price:  202690,
+        fuel: "Híbrido",
+        km: 0,
+        color: "Azul escuro",
+        doors: 4,
+        transmission: "Automático",
+        image: "https://garagem360.com.br/wp-content/uploads/2024/04/1_toyota-corolla-cross-xrx-hybrid-2025-3.jpg",
+        description: "Corolla Cross Hybrid 2025 — eficiência e conforto com tecnologia híbrida de última geração."
+      },
+      {
+        id: 3,
+        brand: "Fiat",
+        model: "Pulse Impetus",
+        year: 2024,
+        price:  102.990,
+        fuel: "Flex",
+        km: 12000,
+        color: "Vermelho Passion",
+        doors: 4,
+        transmission: "Automático",
+        image: "data:image/webp;base64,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",
+        description: "Fiat Pulse Impetus 2024 — design arrojado e boa dirigibilidade, perfeito para a cidade."
+      },
+      {
+        id: 4,
+        brand: "Chevrolet",
+        model: "Onix Plus Premier",
+        year: 2024,
+        price: 121900,
+        fuel: "Flex",
+        km: 6000,
+        color: "Branco Summit",
+        doors: 4,
+        transmission: "Automático",
+        image: "https://www.chevroletnova.com.br/images/versoes/fotos/2023/04/premier-2023_16806338971.jpg",
+        description: "Onix Plus Premier 2024 — eficiência, conectividade e ótimo custo-benefício."
+      }
+    ];
+
+    // Elementos DOM
+    const carsGrid = document.getElementById('carsGrid');
+    const carModal = document.getElementById('carModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalSpecs = document.getElementById('modalSpecs');
+    const modalWhatsApp = document.getElementById('modalWhatsApp');
+    const closeModalBtn = document.querySelector('.close-modal');
+    const marcaFilter = document.getElementById('marca');
+    const modeloFilter = document.getElementById('modelo');
+    const anoFilter = document.getElementById('ano');
+    const precoFilter = document.getElementById('preco');
+    const filtrarBtn = document.getElementById('filtrarBtn');
+    const toggleDarkBtn = document.getElementById('toggleDark');
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenuBtn = document.getElementById('closeMenu');
+    const overlay = document.getElementById('overlay');
+
+    // Formatar preço
+    function formatPrice(price) {
+      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(price);
+    }
+
+    // Renderizar carros
+    function renderCars(carsToRender) {
+      carsGrid.innerHTML = '';
+      
+      if (carsToRender.length === 0) {
+        carsGrid.innerHTML = '<p class="no-cars">Nenhum carro encontrado com os filtros aplicados.</p>';
+        return;
+      }
+      
+      carsToRender.forEach(car => {
+        const carCard = document.createElement('div');
+        carCard.className = 'car-card';
+        carCard.innerHTML = `
+          <img src="${car.image}" alt="${car.brand} ${car.model}">
+          <div class="car-info">
+            <h3 class="car-title">${car.brand} ${car.model}</h3>
+            <p class="car-price">${formatPrice(car.price)}</p>
+            <p class="car-details">${car.year} • ${car.fuel} • ${car.transmission}</p>
+            <div class="card-actions">
+              <a href="#" class="btn-outline ver-detalhes" data-id="${car.id}">Ver detalhes</a>
+              <a href="https://wa.me/5567996866306?text=Olá! Tenho interesse no ${car.brand} ${car.model}" target="_blank" class="btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+              </a>
+            </div>
+          </div>
+        `;
+        carsGrid.appendChild(carCard);
+      });
+
+      // Adicionar event listeners aos botões de detalhes
+      document.querySelectorAll('.ver-detalhes').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const carId = parseInt(btn.getAttribute('data-id'));
+          const car = cars.find(c => c.id === carId);
+          if (car) {
+            openCarModal(car);
+          }
+        });
+      });
+    }
+
+    // Abrir modal com detalhes do carro
+    function openCarModal(car) {
+      modalImage.src = car.image;
+      modalImage.alt = `${car.brand} ${car.model}`;
+      modalTitle.textContent = `${car.brand} ${car.model}`;
+      modalPrice.textContent = formatPrice(car.price);
+      
+      modalSpecs.innerHTML = `
+        <div class="spec">Ano: <strong>${car.year}</strong></div>
+        <div class="spec">Combustível: <strong>${car.fuel}</strong></div>
+        <div class="spec">Quilometragem: <strong>${car.km.toLocaleString('pt-BR')} km</strong></div>
+        <div class="spec">Cor: <strong>${car.color}</strong></div>
+        <div class="spec">Portas: <strong>${car.doors}</strong></div>
+        <div class="spec">Transmissão: <strong>${car.transmission}</strong></div>
+        <p>${car.description}</p>
+      `;
+      
+      modalWhatsApp.href = `https://wa.me/5567996866306?text=Olá! Tenho interesse no ${car.brand} ${car.model} - ${formatPrice(car.price)}`;
+      
+      carModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Fechar modal
+    function closeCarModal() {
+      carModal.classList.remove('open');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Filtrar carros
+    function filterCars() {
+      const marcaValue = marcaFilter.value;
+      const modeloValue = modeloFilter.value.toLowerCase();
+      const anoValue = anoFilter.value;
+      const precoValue = precoFilter.value ? parseInt(precoFilter.value) : null;
+      
+      const filteredCars = cars.filter(car => {
+        return (
+          (marcaValue === '' || car.brand === marcaValue) &&
+          (modeloValue === '' || car.model.toLowerCase().includes(modeloValue)) &&
+          (anoValue === '' || car.year.toString() === anoValue) &&
+          (precoValue === null || car.price <= precoValue)
+        );
+      });
+      
+      renderCars(filteredCars);
+    }
+
+    // Alternar tema claro/escuro
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+      const isDarkMode = document.body.classList.contains('dark');
+      localStorage.setItem('darkMode', isDarkMode);
+      toggleDarkBtn.textContent = isDarkMode ? '☀️' : '🌙';
+    }
+
+    // Abrir menu mobile
+    function openMobileMenu() {
+      mobileMenu.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Fechar menu mobile
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      // Renderizar carros inicialmente
+      renderCars(cars);
+      
+      // Verificar preferência de tema salva
+      const savedDarkMode = localStorage.getItem('darkMode') === 'true';
+      if (savedDarkMode) {
+        document.body.classList.add('dark');
+        toggleDarkBtn.textContent = '☀️';
+      }
+      
+      // Filtros
+      filtrarBtn.addEventListener('click', filterCars);
+      marcaFilter.addEventListener('change', filterCars);
+      modeloFilter.addEventListener('input', filterCars);
+      anoFilter.addEventListener('change', filterCars);
+      precoFilter.addEventListener('input', filterCars);
+      
+      // Modal
+      closeModalBtn.addEventListener('click', closeCarModal);
+      carModal.addEventListener('click', (e) => {
+        if (e.target === carModal) closeCarModal();
+      });
+      
+      // Tecla ESC para fechar modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && carModal.classList.contains('open')) {
+          closeCarModal();
+        }
+      });
+      
+      // Toggle dark mode
+      toggleDarkBtn.addEventListener('click', toggleDarkMode);
+      
+      // Menu mobile
+      mobileMenuBtn.addEventListener('click', openMobileMenu);
+      closeMenuBtn.addEventListener('click', closeMobileMenu);
+      overlay.addEventListener('click', closeMobileMenu);
+    });
+  </script>
+</body>
+</html>
